@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.backends.legacy:build"
+
+[project]
+name = "ca-diabetes-burden"
+version = "0.1.0"
+description = "California Diabetes Burden & Health Equity Analysis"
+requires-python = ">=3.10"
+dependencies = [
+    "pandas>=2.0",
+    "requests>=2.28",
+    "matplotlib>=3.7",
+    "seaborn>=0.12",
+    "plotly>=5.14",
+    "python-dotenv>=1.0",
+    "geopandas>=0.13",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0", "pytest-mock>=3.10"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "unit: fast tests with no I/O",
+    "integration: tests that read/write parquet to a temp dir",
+    "api: tests that mock HTTP calls",
+]

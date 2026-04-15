@@ -1,0 +1,6 @@
+county_fips,county_name,total_beneficiaries,diabetes_related_claims,year,source
+06001,Alameda,218543,21854,2022,CMS_BENCHMARK
+06037,Los Angeles,1352891,162347,2022,CMS_BENCHMARK
+06019,Fresno,145231,19405,2022,CMS_BENCHMARK
+06075,San Francisco,112341,9442,2022,CMS_BENCHMARK
+06025,Imperial,23412,3512,2022,CMS_BENCHMARK
