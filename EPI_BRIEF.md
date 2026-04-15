@@ -30,7 +30,7 @@ AIAN, Other) and county (all 58 CA counties).
 |---|---|---|
 | CDC PLACES 2022 | County-level age-adjusted diabetes prevalence | April 2026 |
 | U.S. Census ACS 5-Year 2022 | County race/ethnicity composition, poverty, insurance | April 2026 |
-| CDC Wonder Underlying Cause of Death 2018–2024 | County × race diabetes mortality (ICD-10: E10–E14) | April 2026 |
+| CDC Wonder Underlying Cause of Death 2018–2024 | County × race diabetes mortality (ICD-10: E10–E14); aggregated across 7 years for YPLL calculation (annualized rate) | April 2026 |
 | CDC National Diabetes Statistics Report 2022 (NHIS) | Race-stratified national prevalence proxy for CA | Published 2022 |
 | CMS Geographic Variation PUF | County-level Medicare beneficiary counts | April 2026 |
 | ADA Economic Costs of Diabetes 2022 | Per-person annual cost benchmarks by complication status | Published 2022 |
@@ -78,8 +78,12 @@ non-Hispanic White with poverty rates under 11%.
 
 ### 4. Years of Potential Life Lost (YPLL)
 
-Using CDC Wonder 2018–2024 mortality data (ICD-10: E10–E14) and the CDC standard 75-year
-cutoff, Hispanic Californians bear a disproportionate share of diabetes-related YPLL:
+Using CDC Wonder 2018–2024 mortality data (ICD-10: E10–E14), deaths and population-years
+are aggregated across the 7-year period. YPLL per 100,000 is calculated as an annualized
+rate: (total deaths / total population-years) × 100,000 × 10 years per death, where 10 years
+is derived from the CDC standard 75-year cutoff minus average age at diabetes death (~65 years).
+This aggregation approach improves statistical stability in rare strata. Hispanic Californians
+bear a disproportionate share of diabetes-related YPLL:
 
 | Race/Ethnicity | YPLL per 100,000 | Excess vs. White NH |
 |---|---|---|
@@ -156,6 +160,12 @@ Based on the analysis, priority intervention targets are:
   counts < 10). YPLL for Black, AIAN, Asian/PI, and Other race groups are derived from only
   1–3 counties each and are not representative of California. Only Hispanic and White NH YPLL
   figures are sufficiently powered for inference.
+
+- **Temporal inconsistency:** YPLL estimates are based on 2018–2024 aggregated mortality data,
+  while prevalence and demographic data (CDC PLACES, ACS) are 2022 snapshots. YPLL figures
+  therefore reflect 7-year accumulated mortality patterns paired with single-year prevalence
+  and demographic distributions. A more aligned analysis would use 2022-only mortality data
+  or multi-year prevalence estimates.
 
 - **CHIS state-level race estimates were unavailable.** NHIS 2022 national race-stratified
   prevalence figures (CDC National Diabetes Statistics Report) are applied as a California

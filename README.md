@@ -144,7 +144,7 @@ make clean && make all
 | **Prevalence** | 2022 | CDC PLACES (latest complete) + ACS 5-Year 2022; NHIS 2022 national proxy for race-stratified estimates |
 | **Mortality (YPLL)** | 2018–2024 | CDC Wonder aggregated 7-year window to maximize non-suppressed counts at county × race level |
 | **Demographics** | 2022 | ACS 5-Year 2022; used for FIPS joins, race proportions, poverty, insurance |
-| **Cost benchmarks** | 2022 | ADA Economic Burden of Diabetes in the U.S. 2022; applied as per-person cost estimates |
+| **Cost benchmarks** | 2022 | American Diabetes Association. "Economic Costs of Diabetes in the United States in 2022." *Diabetes Care* 46, no. S1 (2023): S15–S43. Available at: https://professional.diabetes.org/sites/default/files/media/cost_of_diabetes_2022.pdf. Per-person costs: $13,000 (uncomplicated diabetes) and $26,000 (with complications) |
 | **Medicare denominator** | ~2023–2024 | CMS Geographic Variation PUF (most recent public release); county beneficiary counts |
 
 **Analysis reference date:** 2022 (cross-sectional snapshot). YPLL aggregates 2018–2024 to improve stability in rare strata.
@@ -170,8 +170,11 @@ make clean && make all
 ## Limitations
 
 - **Medicare age restriction:** Cost analysis captures only beneficiaries 65+. Diabetes burden in working-age and younger populations (paid via Medicaid, commercial insurance, or uninsured) is not quantified. Disparities in younger age groups, where prevalence and complications are often highest, are not captured here.
+- **YPLL calculation methodology:** YPLL per 100k is calculated as an **average annual rate** derived from 7-year aggregated mortality data (2018–2024). Deaths and population-years are summed across all 7 years, then converted to a per-100k rate and multiplied by 10 YPLL per death (based on average age at death ~65 years). The reported YPLL per 100k figure is therefore an annualized rate, not cumulative. A 7-year aggregation window was used to improve stability in rare strata (preventing CDC suppression of small counts), but this means YPLL estimates reflect longer-term patterns rather than a single-year snapshot.
 - CDC Wonder suppresses death counts < 10. YPLL estimates for Alameda are more stable than smaller counties but should be interpreted with 95% CIs when available.
 - NHIS 2022 national race estimates are applied to Alameda as a prevalence proxy (CHIS unavailable). Alameda's actual race-specific prevalence from CHIS would refine these estimates.
+- **Temporal inconsistency across data sources:** CDC PLACES and ACS are 2022 snapshots, but CDC Wonder mortality data is aggregated across 2018–2024 (7-year window). This means YPLL estimates are based on longer-term mortality patterns while prevalence reflects a single year. A more temporally aligned analysis would either filter CDC Wonder to 2022 only or use multi-year prevalence estimates.
+- **Prevalence data inconsistency in cost analysis:** CDC PLACES county-level diabetes prevalence is ingested for descriptive epidemiology, but Medicare cost estimates use NHIS national prevalence rates applied to CA instead. A more internally consistent approach would use the observed CDC PLACES prevalence data for cost estimation as well.
 - Medicare cost estimates use published benchmarks with ecological race attribution (ACS proportions), not individual claims.
 - Alameda-level correlations (e.g., % poverty vs. YPLL) are ecological and cannot establish individual-level causation.
 - Intervention scenarios are proportional "what if" models — not causal estimates. Actual effect would depend on program uptake, fidelity, and underlying mechanisms.

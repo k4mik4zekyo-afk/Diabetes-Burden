@@ -7,6 +7,9 @@ Sources:
   - silver/acs_demographics     → CA race proportions for Medicare attribution
   - silver/medicare             → total CA Medicare beneficiaries
   - config constants            → complication rates, ADA cost benchmarks
+                                 (American Diabetes Association. "Economic Costs of Diabetes in the United States in 2022."
+                                  Diabetes Care 46, no. S1 (2023): S15–S43.
+                                  https://professional.diabetes.org/sites/default/files/media/cost_of_diabetes_2022.pdf)
 
 Derivations:
   ypll_per_100k (CA level) = sum(county total_deaths) / sum(county total_pop) × 100k × 10

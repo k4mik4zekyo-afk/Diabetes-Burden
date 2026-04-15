@@ -9,6 +9,10 @@ Methodology:
   Step 2: Per-person annual cost (ADA 2022 benchmarks)
     Weighted average = cost_no_complications × (1 − comp_rate)
                      + cost_with_complications × comp_rate
+    Cost figures ($13,000 uncomplicated, $26,000 with complications) are from:
+    American Diabetes Association. "Economic Costs of Diabetes in the United States in 2022."
+    Diabetes Care 46, no. S1 (2023): S15–S43.
+    https://professional.diabetes.org/sites/default/files/media/cost_of_diabetes_2022.pdf
     Complication rates from ADA 2022 + Cowie et al. 2019 (see config.py)
 
   Step 3: Total cost = diabetic beneficiaries × per-person cost
